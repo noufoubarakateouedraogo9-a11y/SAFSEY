@@ -1,0 +1,1 @@
+Placez ici les portraits féminins (30 maximum), puis lancez : npm run photos
