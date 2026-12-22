@@ -1,0 +1,78 @@
+/* Parcours progressif post-inscription (centres d’intérêt, intention, présentation). */
+.onboarding {
+  position: fixed; inset: 0; z-index: 55; display: flex; flex-direction: column; align-items: center;
+  padding: calc(var(--inset-top) + 14px) clamp(18px, 5vw, 28px) calc(var(--inset-bottom) + 16px);
+  color: var(--ink); background: var(--paper); overflow: hidden; animation: fade .18s ease-out;
+}
+.onboarding-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: min(100%, 480px); padding-block: 2px 12px; }
+.onboarding-top .icon-button { width: 38px; height: 38px; margin-left: -6px; }
+.onboarding-top-spacer { width: 32px; height: 38px; }
+.onboarding-brand { font-size: 18px; font-weight: 840; letter-spacing: -.045em; }
+.onboarding-count { min-width: 32px; text-align: right; font-size: 12.5px; font-weight: 640; color: var(--muted); font-variant-numeric: tabular-nums; }
+.onboarding-progress { display: flex; gap: 6px; width: min(100%, 480px); }
+.onboarding-progress span { flex: 1; height: 4px; border-radius: 999px; background: var(--line); transition: background-color .2s ease-out; }
+.onboarding-progress span.done { background: var(--ink); }
+.onboarding-scroll {
+  display: flex; justify-content: center; flex: 1; min-height: 0; width: 100%;
+  padding: clamp(16px, 4dvh, 38px) 0 18px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+}
+.onboarding-step { display: flex; flex-direction: column; gap: 16px; align-self: flex-start; width: min(100%, 480px); animation: onboarding-in .24s ease-out; }
+.onboarding-eyebrow { margin: 0; font-size: 11px; font-weight: 680; letter-spacing: .105em; text-transform: uppercase; color: var(--muted); }
+.onboarding-step h2 { margin: 0; font-size: clamp(27px, 7.2vw, 34px); letter-spacing: -.05em; line-height: 1.12; outline: none; }
+.onboarding-step .subtext { margin: 0; }
+
+.onboarding-chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 4px; }
+.onboarding-chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 8px 15px;
+  border: 1px solid var(--outline); border-radius: 999px; background: var(--paper); color: var(--ink);
+  font-size: 14.5px; font-weight: 590; line-height: 1.2; text-align: left;
+}
+.onboarding-chip.active { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.onboarding-add { display: flex; gap: 8px; margin-top: 2px; }
+.onboarding-add input {
+  flex: 1; min-width: 0; min-height: 45px; padding: 10px 14px; color: var(--ink); background: var(--paper);
+  border: 1px solid var(--outline); border-radius: 12px; font-size: 15px; font-weight: 440; outline: none;
+}
+.onboarding-add input:focus { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.onboarding-add input::placeholder { color: var(--faint); }
+.onboarding-add .button { min-height: 45px; padding-inline: 16px; font-size: 14px; }
+.onboarding-selected { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: 12.5px; color: var(--muted); }
+.onboarding-remove {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px;
+  background: var(--surface); color: var(--ink); font-size: 12.5px; font-weight: 600;
+}
+
+.onboarding-options { display: flex; flex-direction: column; gap: 10px; margin-top: 2px; }
+.onboarding-option {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%;
+  padding: 15px 16px; text-align: left; color: var(--ink); background: var(--paper);
+  border: 1.5px solid var(--outline); border-radius: 18px;
+}
+.onboarding-option > span:first-child { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.onboarding-option strong { font-size: 16px; font-weight: 680; line-height: 1.25; }
+.onboarding-option small { font-size: 13px; font-weight: 440; line-height: 1.4; color: var(--muted); }
+.onboarding-option.active { border-color: var(--ink); background: var(--surface); }
+.onboarding-radio {
+  display: grid; place-items: center; flex-shrink: 0; width: 24px; height: 24px;
+  border: 1.5px solid var(--outline); border-radius: 50%; background: var(--paper);
+}
+.onboarding-option.active .onboarding-radio { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.onboarding-note { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.onboarding-note svg { margin-top: 2px; }
+.onboarding-counter { align-self: flex-end; margin-top: -2px; font-size: 12px; font-weight: 500; color: var(--faint); font-variant-numeric: tabular-nums; }
+.onboarding-recap { display: grid; gap: 10px; padding: 14px 16px; border-radius: 16px; background: var(--surface); font-size: 13px; }
+.onboarding-recap div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.onboarding-recap span { font-size: 11.5px; font-weight: 640; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.onboarding-recap strong { font-weight: 580; line-height: 1.45; overflow-wrap: anywhere; }
+
+.onboarding-actions { display: flex; flex-direction: column; align-items: stretch; gap: 4px; width: min(100%, 480px); padding-top: 12px; }
+.onboarding-actions .link-text { padding-block: 8px; color: var(--muted); }
+
+@media (hover: hover) {
+  .onboarding-chip:not(.active):hover, .onboarding-option:not(.active):hover { border-color: var(--ink); }
+  .onboarding-remove:hover { background: var(--pressed); }
+}
+@media (max-width: 620px) {
+  .onboarding-add input { font-size: 16px; }
+}
+@keyframes onboarding-in { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
